@@ -1,0 +1,72 @@
+@font-face{font-family:Schibsted;src:url(fonts/schibsted-latin-wght-normal.woff2) format("woff2");font-weight:400 900;font-display:swap}
+
+:root{
+  --air:#dfe7e6; --ink:#0c2633; --link-air:#0b4f70;
+  --shallow:#0f4c69; --deep:#072737;
+  --foam:#e8f2f3; --mist:#a9c6cf; --rule:#ffffff24;
+  --coral:#ff7350;
+  color-scheme:light dark;
+}
+@media (prefers-color-scheme:dark){
+  :root{--air:#111b20; --ink:#dde7e8; --link-air:#8fcbe0; --shallow:#0c3c54; --deep:#061c28}
+}
+
+*{box-sizing:border-box;margin:0;padding:0}
+html{-webkit-text-size-adjust:100%;scrollbar-width:thin;scrollbar-color:#5f93a8 var(--shallow);background:var(--deep)}
+body{font:400 1.0625rem/1.6 Schibsted,system-ui,sans-serif;color:var(--ink)}
+a{color:inherit;text-decoration-thickness:1px;text-underline-offset:.2em}
+a:hover{text-decoration-thickness:2px}
+a:focus-visible{outline:2px solid var(--coral);outline-offset:3px;border-radius:2px}
+ol,ul{list-style:none}
+.wrap{width:min(100% - 2.5rem,66rem);margin-inline:auto}
+
+.air{background:var(--air);text-align:center;padding:clamp(1.5rem,4vw,2.75rem) 0 clamp(2rem,4vw,3.25rem)}
+h1{margin:clamp(.75rem,3vw,2.25rem) 0 clamp(1.5rem,3vw,2.25rem)}
+h1 svg{display:block;width:clamp(16rem,50vw,40rem);height:auto;margin-inline:auto}
+.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.claim{font-weight:500;font-size:clamp(1.375rem,2.4vw,1.875rem);line-height:1.25;letter-spacing:-.012em;max-width:22em;margin:0 auto 1.25rem;text-wrap:balance}
+.lead{font-size:clamp(1.0625rem,1.7vw,1.25rem);line-height:1.5;max-width:35em;margin-inline:auto;text-wrap:balance}
+.lead a{color:var(--link-air)}
+
+.water{background:linear-gradient(var(--shallow),var(--deep) 62rem);color:var(--foam)}
+
+.stack{background:var(--air)}
+.stack li{width:var(--w);margin-inline:auto;color:var(--foam);padding:1.15rem 1.25rem 1.35rem;line-height:1.4;text-align:center}
+.stack b{display:block;font-weight:600;font-size:clamp(1.1875rem,1.9vw,1.5rem);line-height:1.2;letter-spacing:-.015em;margin:.1rem 0 .25rem}
+.stack span{display:block;font-size:.9375rem;color:#d3e4e9;max-width:32em;margin-inline:auto;text-wrap:balance}
+.stack .year{font-size:.8125rem;font-variant-numeric:tabular-nums}
+.stack .s4{--w:34%;background:#1f7093}
+.stack .s3{--w:56%;background:#1a6283}
+.stack .s2{--w:78%;background:#145673}
+.stack .s1{--w:100%;background:var(--shallow)}
+
+@media (prefers-reduced-motion:no-preference){
+  .stack li{animation:open .7s cubic-bezier(.2,.7,.2,1) backwards}
+  .stack .s2{animation-delay:.12s}.stack .s3{animation-delay:.24s}.stack .s4{animation-delay:.36s}
+  .stack .s1{animation:none}
+  @keyframes open{from{clip-path:inset(0 50%)}to{clip-path:inset(0)}}
+}
+
+section{padding-top:clamp(4rem,9vw,6.5rem)}
+h2{font-weight:600;font-size:clamp(1.6rem,3vw,2.1rem);letter-spacing:-.02em;line-height:1.15;margin-bottom:1.5rem;text-align:center}
+h3{font-weight:600;font-size:1.1875rem;line-height:1.4}
+article,.list li{display:grid;grid-template-columns:1fr 1fr;gap:0 2.5rem;padding:1.15rem 0;border-top:1px solid var(--rule)}
+article>h3,article>.where,.list li>:first-child{grid-column:1;text-align:right;justify-self:end}
+article>p:last-child{grid-column:2;grid-row:1/span 2;max-width:34em}
+article{grid-template-rows:auto 1fr}
+.where{display:flex;gap:.9em;color:var(--mist);font-size:.9375rem;line-height:1.7}
+.list li>a{font-weight:600}
+.list span{color:var(--mist);max-width:34em}
+.skills p{max-width:34em}
+.also{margin:1.5rem auto 0;max-width:42em;color:var(--mist);text-align:center;text-wrap:balance}
+
+footer{text-align:center;margin-top:clamp(4rem,9vw,6.5rem);padding:1.5rem 0 3rem;border-top:1px solid var(--rule)}
+footer p+p{margin-top:.5rem}
+
+@media (max-width:52rem){
+  article,.list li{grid-template-columns:1fr;grid-template-rows:none;gap:.15rem;text-align:center}
+  article>h3,article>.where,.list li>:first-child{justify-self:center;text-align:center}
+  article>p:last-child{grid-column:1;grid-row:auto}
+  article p,.list p,.list span{text-wrap:balance;justify-self:center}
+  .stack .s4{--w:70%}.stack .s3{--w:80%}.stack .s2{--w:90%}
+}
