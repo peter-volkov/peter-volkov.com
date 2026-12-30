@@ -71,6 +71,10 @@ footer p{color:var(--mist);text-wrap:balance}
 footer a{color:var(--foam)}
 footer .mail{margin:1.5rem 0 1rem;font-weight:600;font-size:clamp(1.25rem,3.2vw,2.1rem);letter-spacing:-.015em}
 
+@media (max-width:34rem){
+  .cta{display:grid;grid-template-columns:1fr 1fr;max-width:22rem;margin-inline:auto}
+  .cta .main{order:-1}
+}
 @media (max-width:52rem){
   article,.list li{grid-template-columns:1fr;grid-template-rows:none;gap:.15rem;text-align:center}
   article>h3,article>.where,.list li>:first-child{justify-self:center;text-align:center}
