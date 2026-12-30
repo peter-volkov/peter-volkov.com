@@ -28,6 +28,11 @@ h1 svg{display:block;width:clamp(16rem,50vw,40rem);height:auto;margin-inline:aut
 .lead{font-size:clamp(1.0625rem,1.7vw,1.25rem);line-height:1.5;max-width:35em;margin-inline:auto;text-wrap:balance}
 .lead a{color:var(--link-air)}
 
+.cta{display:flex;justify-content:center;gap:.6rem;margin-top:clamp(1.5rem,3vw,2rem)}
+.cta a{flex:0 1 9.5rem;padding:.8rem .5rem;border:2px solid var(--ink);font-weight:600;line-height:1.2;text-decoration:none;white-space:nowrap}
+.cta .main,.cta a:hover{background:var(--ink);color:var(--air)}
+.cta .main:hover{background:var(--link-air);border-color:var(--link-air)}
+
 .water{background:linear-gradient(var(--shallow),var(--deep) 62rem);color:var(--foam)}
 
 .stack{background:var(--air)}
@@ -60,8 +65,11 @@ article{grid-template-rows:auto 1fr}
 .skills p{max-width:34em}
 .also{margin:1.5rem auto 0;max-width:42em;color:var(--mist);text-align:center;text-wrap:balance}
 
-footer{text-align:center;margin-top:clamp(4rem,9vw,6.5rem);padding:1.5rem 0 3rem;border-top:1px solid var(--rule)}
-footer p+p{margin-top:.5rem}
+footer{text-align:center;margin-top:clamp(4rem,9vw,6.5rem);padding:clamp(3rem,7vw,5rem) 0 clamp(3.5rem,8vw,6rem);border-top:1px solid var(--rule)}
+footer h2{margin-bottom:.75rem}
+footer p{color:var(--mist);text-wrap:balance}
+footer a{color:var(--foam)}
+footer .mail{margin:1.5rem 0 1rem;font-weight:600;font-size:clamp(1.25rem,3.2vw,2.1rem);letter-spacing:-.015em}
 
 @media (max-width:52rem){
   article,.list li{grid-template-columns:1fr;grid-template-rows:none;gap:.15rem;text-align:center}
